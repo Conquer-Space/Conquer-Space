@@ -17,6 +17,7 @@
 #include "client/scenes/universe/interface/populationwindow.h"
 
 #include "core/components/population.h"
+#include "core/util/utilnumberdisplay.h"
 
 namespace cqsp::client::systems {
 void PopulationWindow::Init() {}
@@ -31,9 +32,6 @@ void PopulationWindow::DoUI(int delta_time) {
      * Kind of how ProductionSummary does it ig
      */
     if (ImGui::BeginTable("population_list_window", 8, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg)) {
-        /*
-         * Wish we could see province...
-         */
         ImGui::TableSetupColumn("Population");
         ImGui::TableSetupColumn("Standard of living");
         ImGui::TableSetupColumn("Labor Force");
@@ -46,24 +44,24 @@ void PopulationWindow::DoUI(int delta_time) {
         for (auto&& [population, population_segment] : GetUniverse().view<core::components::PopulationSegment>().each()) {
             ImGui::TableNextRow();
             ImGui::TableSetColumnIndex(0);
-            ImGui::TextFmt("{}", population_segment.population);
+            ImGui::TextFmt("{}", cqsp::util::NumberToHumanString(population_segment.population));
 
             ImGui::TableSetColumnIndex(1);
             ImGui::TextFmt("{}", population_segment.standard_of_living);
 
             ImGui::TableSetColumnIndex(2);
-            ImGui::TextFmt("{}", population_segment.labor_force);
+            ImGui::TextFmt("{}", cqsp::util::NumberToHumanString(population_segment.labor_force));
             ImGui::TableSetColumnIndex(3);
-            ImGui::TextFmt("{}", population_segment.employed_amount);
+            ImGui::TextFmt("{}", cqsp::util::NumberToHumanString(population_segment.employed_amount));
             ImGui::TableSetColumnIndex(4);
             ImGui::TextFmt("{}", population_segment.consumer_confidence);
 
             ImGui::TableSetColumnIndex(5);
             ImGui::TextFmt("{}", population_segment.education);
             ImGui::TableSetColumnIndex(6);
-            ImGui::TextFmt("{}", population_segment.spending);
+            ImGui::TextFmt("{}", cqsp::util::NumberToHumanString(population_segment.spending));
             ImGui::TableSetColumnIndex(7);
-            ImGui::TextFmt("{}", population_segment.income);
+            ImGui::TextFmt("{}", cqsp::util::NumberToHumanString(population_segment.income));
         }
         ImGui::EndTable();
     }
