@@ -42,6 +42,8 @@
 #include "client/scenes/universe/interface/sysstarsystemtree.h"
 #include "client/scenes/universe/interface/taxwindow.h"
 #include "client/scenes/universe/interface/turnsavewindow.h"
+#include "client/scenes/universe/interface/populationwindow.h"
+#include "client/scenes/universe/interface/overallsummarywindow.h"
 #include "core/components/organizations.h"
 #include "glad/glad.h"
 #include "glm/gtc/matrix_transform.hpp"
@@ -78,6 +80,8 @@ void UniverseScene::Init() {
     AddUISystem<systems::EconomyWindow>();
     AddUISystem<systems::TaxWindow>();
     AddUISystem<systems::ConstructionMenu>();
+    AddUISystem<systems::PopulationWindow>();
+    AddUISystem<systems::OverallSummaryWindow>();
 
     AddUISystem<systems::gui::SysEvent>();
 

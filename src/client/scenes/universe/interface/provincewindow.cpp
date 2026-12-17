@@ -76,6 +76,7 @@ void SysProvinceInformation::DoUI(int delta_time) {
     if (current_province == entt::null || !GetUniverse().any_of<components::Province>(current_province)) {
         return;
     }
+
     if (!visible) {
         // Reset the province
         GetUniverse().clear<ctx::SelectedProvince>();
