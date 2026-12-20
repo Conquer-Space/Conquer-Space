@@ -50,7 +50,7 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt install -y libglfw3 libglfw3-dev libopenal-dev libxinerama-dev libxcursor-dev xorg-dev libglu1-mesa-dev libxxf86vm-dev autoconf autoconf-archive automake libtool
+        sudo apt install -y libglfw3 libglfw3-dev libopenal-dev libxinerama-dev libxcursor-dev xorg-dev libglu1-mesa-dev libxxf86vm-dev autoconf autoconf-archive automake libtool  libluajit-5.1-dev
 
     - uses: leafo/gh-actions-lua@v13
       with:
