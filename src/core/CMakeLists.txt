@@ -39,7 +39,7 @@ target_link_libraries(cqsp-core PUBLIC
     hjson
     spdlog::spdlog
     glm::glm
-    ${LUA_LIBRARY}
+    Lua::Lua
     fmt::fmt
     sol2
     stb
