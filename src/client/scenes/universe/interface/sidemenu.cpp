@@ -53,7 +53,9 @@ void SideMenu::ClickEventListener::ProcessEvent(Rml::Event& event) {
         universe.ctx().at<ctx::SelectedMenu>() = ctx::SelectedMenu::BuildingMenu;
     } else if (id == "budget") {
         universe.ctx().at<ctx::SelectedMenu>() = ctx::SelectedMenu::BudgetMenu;
-    }
+    } else if (id == "population") {
+        universe.ctx().at<ctx::SelectedMenu>() = ctx::SelectedMenu::PopulationMenu;
+    } 
 }
 
 void SideMenu::ReloadWindow() {

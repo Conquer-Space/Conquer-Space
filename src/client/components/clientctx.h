@@ -94,6 +94,7 @@ enum class SelectedMenu {
     ExplorationMenu,
     BuildingMenu,
     BudgetMenu,
+    PopulationMenu,
 };
 
 struct ViewProvince {
