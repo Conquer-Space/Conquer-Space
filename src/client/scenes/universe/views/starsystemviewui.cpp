@@ -43,7 +43,7 @@ void StarSystemViewUI::RenderInformationWindow(double delta_time) {
     ImGui::TextFmt("Cam Pos: {} {} {}", camera.cam_pos.x, camera.cam_pos.y, camera.cam_pos.z);
     ImGui::TextFmt("Cam Coordinate: {} {}", controller.target_surface_coordinate.longitude(),
                    controller.target_surface_coordinate.latitude());
-    ImGui::TextFmt("Cam Up: {:2.f} {:2.f} {:2.f} ({})", camera.cam_up.x, camera.cam_up.y, camera.cam_up.z,
+    ImGui::TextFmt("Cam Up: {:.2f} {:.2f} {:.2f} ({})", camera.cam_up.x, camera.cam_up.y, camera.cam_up.z,
                    camera.camera_time);
 
     ImGui::TextFmt("Key state: {} {} {}", controller.app.RmlUiKeyboardProcessed(), controller.app.RmlUiMouseProcessed(),

@@ -74,8 +74,8 @@ struct MoveTarget {
 /// </summary>
 struct SurfaceCoordinate {
  private:
-    radian _latitude;
-    radian _longitude;
+    radian _latitude = 0;
+    radian _longitude = 0;
 
  public:
     SurfaceCoordinate() = default;

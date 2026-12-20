@@ -35,7 +35,8 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt install -y libglfw3-dev libopenal-dev libglvnd-core-dev clang clang-tidy clang-tools
-        sudo apt install -y libxinerama-dev libxcursor-dev xorg-dev libglu1-mesa-dev
+        sudo apt install -y libxinerama-dev libxcursor-dev xorg-dev libglu1-mesa-dev libluajit-5.1-dev
+        sudo apt install -y autoconf autoconf-archive automake libtool
 
     - name: Set compiler
       run: |
