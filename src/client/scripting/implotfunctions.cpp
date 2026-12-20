@@ -40,8 +40,8 @@ void LoadImPlotFunctions(core::Universe& universe, core::scripting::ScriptInterf
     script_engine.new_enum("ImPlotFlags", "None", ImPlotFlags_None, "NoTitle", ImPlotFlags_NoTitle, "NoLegend",
                            ImPlotFlags_NoLegend, "NoMouseText", ImPlotFlags_NoMouseText, "NoInputs",
                            ImPlotFlags_NoInputs, "NoMenus", ImPlotFlags_NoMenus, "NoBoxSelect", ImPlotFlags_NoBoxSelect,
-                           "NoFrame", ImPlotFlags_NoFrame, "Equal", ImPlotFlags_Equal, "Crosshairs",
-                           ImPlotFlags_Crosshairs, "CanvasOnly", ImPlotFlags_CanvasOnly);
+                           "NoChild", ImPlotFlags_NoChild, "NoFrame", ImPlotFlags_NoFrame, "Equal", ImPlotFlags_Equal,
+                           "Crosshairs", ImPlotFlags_Crosshairs, "CanvasOnly", ImPlotFlags_CanvasOnly);
 
     script_engine.new_enum(
         "ImPlotAxisFlags", "None", ImPlotAxisFlags_None, "NoLabel", ImPlotAxisFlags_NoLabel, "NoGridLines",
