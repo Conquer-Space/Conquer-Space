@@ -23,7 +23,7 @@ using namespace cqsp::core::components::types;  // NOLINT
 TEST(CoordinateTest, GreatCircleDistanceTest1) {
     SurfaceCoordinate coord1;
     SurfaceCoordinate coord2;
-    EXPECT_EQ(0, GreatCircleDistance(coord1, coord2));
+    EXPECT_DOUBLE_EQ(0, GreatCircleDistance(coord1, coord2));
 }
 
 TEST(CoordinateTest, GreatCircleDistanceTest2) {
