@@ -66,6 +66,16 @@ jobs:
       env:
         VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
 
+    - name: Dump vcpkg implot logs on failure
+      if: failure()
+      shell: bash
+      run: |
+        ls -la /home/runner/work/Conquer-Space/Conquer-Space/vcpkg/buildtrees/implot/
+        cat /home/runner/work/Conquer-Space/Conquer-Space/vcpkg/buildtrees/implot/install-x64-linux-dbg-out.log || true
+        for f in /home/runner/work/Conquer-Space/Conquer-Space/vcpkg/buildtrees/implot/*-err.log; do
+          [ -f "$f" ] && echo "=== $f ===" && cat "$f"
+        done
+
     - name: Build Conquer Space
       run: |
         cmake --build build --parallel --config ${{ matrix.config }} -- -j1
