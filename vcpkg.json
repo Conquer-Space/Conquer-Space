@@ -47,6 +47,6 @@
       { "name": "imgui", "version": "1.93.1" },
       { "name": "entt", "version": "3.10.1" },
       { "name": "fmt", "version": "11.0.2"},
-      { "name": "implot", "version": "0.16"}
+      { "name": "implot", "version": "0.15"}
     ]
 }
