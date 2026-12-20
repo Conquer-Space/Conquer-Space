@@ -17,8 +17,6 @@ set(CMAKE_CXX_CLANG_TIDY "")
 
 add_subdirectory(hjson-cpp)
 
-set(LUA_INCLUDE_DIR ${LUA_HEADERS} CACHE PATH "" FORCE)
-set(LUA_LIBRARIES ${LUA_LIBRARY} CACHE STRING "" FORCE)
 set(SOL2_LUA_VERSION "LuaJIT" CACHE STRING "" FORCE)
 add_subdirectory(sol2)
 
@@ -47,6 +45,15 @@ add_subdirectory(RmlUi)
 # configs (targets already in scope) and fix LUA_INCLUDE_DIR for Lua detection.
 set(RmlUi_DIR ${CMAKE_CURRENT_SOURCE_DIR}/cmake CACHE PATH "" FORCE)
 set(sol2_DIR ${CMAKE_CURRENT_SOURCE_DIR}/cmake CACHE PATH "" FORCE)
+if(UNIX)
+    # On Unix, LUA_LIBRARY is the semicolon-separated LuaJIT library list (with
+    # dl and m), which breaks CMake's FindLua.cmake get_filename_component check.
+    # Skip FindLua so RmlSolLua falls straight through to find_package(LuaJIT).
+    set(CMAKE_DISABLE_FIND_PACKAGE_Lua TRUE)
+else()
+    set(LUA_INCLUDE_DIR "${LUA_HEADERS}" CACHE PATH "" FORCE)
+    set(LUA_LIBRARIES "${LUA_LIBRARY}" CACHE STRING "" FORCE)
+endif()
 add_subdirectory(RmlSolLua)
 
 set_target_properties(hjson glad stb rmlui rmlui_debugger lunasvg imgui_node_editor plutovg rmlui_core RmlSolLua svg2png TracyClient PROPERTIES FOLDER "Libs")
