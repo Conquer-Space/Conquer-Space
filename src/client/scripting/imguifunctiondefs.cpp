@@ -154,7 +154,8 @@ std::tuple<float, float> GetWindowContentRegionMax() {
     const auto vec2 {ImGui::GetWindowContentRegionMax()};
     return std::make_tuple(vec2.x, vec2.y);
 }
-float GetWindowContentRegionWidth() { return ImGui::GetWindowContentRegionWidth(); }
+float GetWindowContentRegionWidth() {
+    return { ImGui::GetWindowContentRegionMax().x - ImGui::GetWindowContentRegionMin().x; }
 
 // Windows Scrolling
 float GetScrollX() { return ImGui::GetScrollX(); }
@@ -1742,7 +1743,7 @@ std::tuple<float, float> GetItemRectSize() {
     const auto vec2 {ImGui::GetItemRectSize()};
     return std::make_tuple(vec2.x, vec2.y);
 }
-void SetItemAllowOverlap() { ImGui::SetItemAllowOverlap(); }
+void SetItemAllowOverlap() { ImGui::SetNextItemAllowOverlap(); }
 
 // Miscellaneous Utilities
 bool IsRectVisible(float sizeX, float sizeY) { return ImGui::IsRectVisible({sizeX, sizeY}); }
@@ -1754,11 +1755,6 @@ int GetFrameCount() { return ImGui::GetFrameCount(); }
 /* TODO: GetBackgroundDrawList(), GetForeGroundDrawList(), GetDrawListSharedData() ==> UNSUPPORTED */
 std::string GetStyleColorName(int idx) { return std::string(ImGui::GetStyleColorName(static_cast<ImGuiCol>(idx))); }
 /* TODO: SetStateStorage(), GetStateStorage(), CalcListClipping() ==> UNSUPPORTED */
-bool BeginChildFrame(unsigned int id, float sizeX, float sizeY) { return ImGui::BeginChildFrame(id, {sizeX, sizeY}); }
-bool BeginChildFrame(unsigned int id, float sizeX, float sizeY, int flags) {
-    return ImGui::BeginChildFrame(id, {sizeX, sizeY}, static_cast<ImGuiWindowFlags>(flags));
-}
-void EndChildFrame() { ImGui::EndChildFrame(); }
 
 // Text Utilities
 std::tuple<float, float> CalcTextSize(const std::string& text) {
@@ -1821,9 +1817,9 @@ bool IsKeyReleased(int user_key_index) { return ImGui::IsKeyReleased(user_key_in
 int GetKeyPressedAmount(int key_index, float repeat_delay, float rate) {
     return ImGui::GetKeyPressedAmount(key_index, repeat_delay, rate);
 }
-void CaptureKeyboardFromApp() { ImGui::CaptureKeyboardFromApp(); }
+void CaptureKeyboardFromApp() { ImGui::SetNextFrameWantCaptureKeyboard(); }
 void CaptureKeyboardFromApp(bool want_capture_keyboard_value) {
-    ImGui::CaptureKeyboardFromApp(want_capture_keyboard_value);
+    ImGui::SetNextFrameWantCaptureKeyboard(want_capture_keyboard_value);
 }
 
 // Inputs Utilities: Mouse

@@ -618,8 +618,6 @@ int GetFrameCount();
 /* TODO: GetBackgroundDrawList(), GetForeGroundDrawList(), GetDrawListSharedData() ==> UNSUPPORTED */
 std::string GetStyleColorName(int idx);
 /* TODO: SetStateStorage(), GetStateStorage(), CalcListClipping() ==> UNSUPPORTED */
-bool BeginChildFrame(unsigned int id, float sizeX, float sizeY);
-bool BeginChildFrame(unsigned int id, float sizeX, float sizeY, int flags);
 void EndChildFrame();
 
 // Text Utilities
