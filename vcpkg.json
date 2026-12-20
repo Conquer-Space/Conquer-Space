@@ -36,10 +36,6 @@
         "name": "luajit",
         "platform": "!linux"
       },
-      {
-        "name": "lua",
-        "platform": "!windows"
-      },
       "date",
       "assimp"
     ],
