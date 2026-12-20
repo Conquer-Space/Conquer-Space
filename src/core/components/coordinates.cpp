@@ -21,13 +21,13 @@
 
 namespace cqsp::core::components::types {
 double GreatCircleDistance(SurfaceCoordinate& coord1, SurfaceCoordinate& coord2) {
-    double delta_lambda = abs(coord2.r_longitude() - coord1.r_longitude());
-    double alpha = cos(coord2.r_latitude()) * sin(delta_lambda);
-    double beta = cos(coord1.r_latitude()) * sin(coord2.r_latitude()) -
-                  cos(coord2.r_latitude()) * sin(coord1.r_latitude()) * cos(delta_lambda);
-    return atan2(sqrt(alpha * alpha + beta * beta),
-                 (sin(coord1.r_latitude()) * sin(coord2.r_latitude()) +
-                  cos(coord1.r_latitude()) * cos(coord2.r_latitude()) * cos(delta_lambda)));
+    double delta_lambda = std::abs(coord2.r_longitude() - coord1.r_longitude());
+    double alpha = std::cos(coord2.r_latitude()) * std::sin(delta_lambda);
+    double beta = std::cos(coord1.r_latitude()) * std::sin(coord2.r_latitude()) -
+                  std::cos(coord2.r_latitude()) * std::sin(coord1.r_latitude()) * std::cos(delta_lambda);
+    return std::atan2(std::sqrt(alpha * alpha + beta * beta),
+                      (std::sin(coord1.r_latitude()) * std::sin(coord2.r_latitude()) +
+                       std::cos(coord1.r_latitude()) * std::cos(coord2.r_latitude()) * std::cos(delta_lambda)));
 }
 
 glm::vec3 toVec3(const SurfaceCoordinate& coord, const float& radius) {
