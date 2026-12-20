@@ -3,7 +3,7 @@
 	url = https://github.com/hjson/hjson-cpp
 [submodule "lib/sol2"]
 	path = lib/sol2
-	url = https://github.com/ThePhD/sol2
+	url = https://github.com/EhWhoAmI/sol2
 [submodule "lib/stb"]
 	path = lib/stb
 	url = https://github.com/nothings/stb/
