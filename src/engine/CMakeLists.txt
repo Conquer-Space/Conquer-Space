@@ -44,7 +44,7 @@ target_link_libraries(cqsp-engine PUBLIC
     hjson
     spdlog::spdlog
     glm::glm
-    Lua::Lua
+    ${LUA_LIBRARY}
     freetype
     fmt::fmt
     glad
