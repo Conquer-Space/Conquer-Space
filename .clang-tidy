@@ -47,6 +47,9 @@ Checks: '-*,
 	,-clang-diagnostic-macro-redefined,
 	,-modernize-use-nullptr,
 	,-clang-diagnostic-builtin-macro-redefined,
+	,-performance-enum-size
+	,-readability-math-missing-parentheses
+	,-modernize-use-nodiscard
 '
 
 WarningsAsErrors: '*,
